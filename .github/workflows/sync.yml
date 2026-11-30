@@ -6,6 +6,10 @@ on:
   # 6時間ごとに自動同期
   schedule:
   - cron: "15 */6 * * *"
+permissions:
+  contents: read
+  actions: write
+
 
 jobs:
   sync:
@@ -35,3 +39,5 @@ jobs:
           GOOGLE_CALENDAR_ID: ${{ secrets.GOOGLE_CALENDAR_ID }}
         run: |
           python src/main.py
+      - name: Keepalive
+        uses: liskin/gh-workflow-keepalive@v1
